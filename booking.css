@@ -364,3 +364,7 @@ html{font-size:16px}
 #invoiceModal .invoice-modal-actions{display:flex;flex-direction:row!important;flex-wrap:nowrap;align-items:stretch;gap:.625rem}
 #invoiceModal .invoice-modal-actions button{flex:1 1 0!important;width:auto!important;min-width:0;height:3rem;margin:0!important;padding:0 .5rem!important;justify-content:center;white-space:nowrap;font-size:clamp(.75rem,3.6vw,.95rem)!important}
 @media print{#invoiceModal .invoice-modal-actions{display:none!important}}
+
+/* PDF preview: compact buttons, inset from the screen edges */
+#invoiceModal .invoice-modal-actions{justify-content:center;max-width:20rem;margin-left:auto!important;margin-right:auto!important;padding-left:.25rem;padding-right:.25rem}
+#invoiceModal .invoice-modal-actions button{height:2.5rem;min-height:0!important;font-size:.8rem!important;border-radius:.65rem!important}
