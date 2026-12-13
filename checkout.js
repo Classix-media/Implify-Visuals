@@ -184,7 +184,7 @@ function showInvoiceImage(url){
   try{
     const q=new URLSearchParams(location.search).get('inv');if(!q)return;
     Object.assign(state,JSON.parse(decodeURIComponent(escape(atob(q)))));
-    const go=()=>{openInvoice();if(!inAppBrowser())toast('Tap Download / Save PDF');};
+    const go=()=>{openInvoice();if(!inAppBrowser())toast('Tap Download PDF');};
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else setTimeout(go,50);
   }catch(e){}
 })();

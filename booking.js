@@ -304,7 +304,7 @@ function renderHandoff() {
   $('whatsappLink').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   $('invoiceCard').innerHTML = `<div class="invoice-head"><div><h3>Implify Visuals</h3><span>${isPaid() ? 'PAID INVOICE' : 'PROJECT QUOTE'}</span></div><span>${state.ref}</span></div>
     <div class="invoice-row"><span>Client</span><strong>${state.name}</strong></div><div class="invoice-row"><span>Service</span><strong>${state.service}</strong></div><div class="invoice-row"><span>Package</span><strong>${state.packageName}</strong></div><div class="invoice-row"><span>Currency</span><strong>${state.currency}</strong></div><div class="invoice-total"><span>Total</span><strong>${money(state.amount,state.currency)}</strong></div>
-    <div class="invoice-actions"><button class="secondary-action" type="button" id="viewInvoice">View ${isPaid() ? 'Invoice' : 'Quotation'}</button><button class="secondary-action" type="button" id="downloadInvoice">Download / Save PDF</button><button class="secondary-action" type="button" id="shareInvoice">Share</button></div>`;
+    <div class="invoice-actions"><button class="secondary-action" type="button" id="viewInvoice">View ${isPaid() ? 'Invoice' : 'Quotation'}</button><button class="secondary-action" type="button" id="downloadInvoice">Download PDF</button><button class="secondary-action" type="button" id="shareInvoice">Share</button></div>`;
   $('viewInvoice').addEventListener('click', openInvoice);
   $('downloadInvoice').addEventListener('click', () => { openInvoice(); setTimeout(() => downloadInvoice(), 150); });
   $('shareInvoice').addEventListener('click', async () => { const text=buildMessage(); if(navigator.share){await navigator.share({title:`Implify Visuals ${state.ref}`,text}).catch(()=>{});} else {await navigator.clipboard?.writeText(text); toast('Invoice details copied.');} });
@@ -483,7 +483,7 @@ function showInvoiceImage(url){
   try{
     const q=new URLSearchParams(location.search).get('inv');if(!q)return;
     Object.assign(state,JSON.parse(decodeURIComponent(escape(atob(q)))));
-    const go=()=>{openInvoice();if(!inAppBrowser())toast('Tap Download / Save PDF');};
+    const go=()=>{openInvoice();if(!inAppBrowser())toast('Tap Download PDF');};
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else setTimeout(go,50);
   }catch(e){}
 })();
