@@ -3170,3 +3170,6 @@ html{max-width:100%;overflow-x:clip}body{max-width:100%;overflow-x:clip}
 /* v80: proportional root size: every phone renders the same 412-unit layout */
 html{font-size:16px}
 @media(max-width:600px){html{font-size:calc(100vw * 16 / 412)}}
+
+/* Services nav lands on the 01-04 cards, clear of the fixed header */
+#our-designs{scroll-margin-top:6.5rem}

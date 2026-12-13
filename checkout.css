@@ -152,3 +152,9 @@ html{font-size:16px}
 
 .co-note-timer{font-size:.75rem;color:rgba(255,255,255,.7);margin:6px 0 0;text-align:left}
 .co-note-timer[hidden]{display:none}
+
+/* Total due and amount share one vertical centre */
+.co-total{align-items:center}
+.co-total span,.co-total strong{display:block;margin:0;line-height:1.2}
+.co-total small{line-height:1.2}
+.co-total strong{white-space:nowrap}

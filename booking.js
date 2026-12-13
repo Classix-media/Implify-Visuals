@@ -33,7 +33,9 @@ const prices = {
 };
 
 
+const fixTimeline = (s) => { if (s.service === 'Custom Project') s.timeline = 'Set after scoping'; };
 function deliveryTime(service, pkg) {
+  if (service === 'Custom Project') return 'Set after scoping';
   const list = prices[service] || [];
   const i = list.findIndex(p => p[0] === pkg);
   const days = [5, 7, 10][i];
@@ -75,7 +77,7 @@ function restoreBookingState() {
   try {
     const saved = JSON.parse(localStorage.getItem('implifyBookingState') || 'null');
     if (!saved) return false;
-    Object.assign(state, saved);
+    Object.assign(state, saved); fixTimeline(state);
     return true;
   } catch (_) { return false; }
 }
@@ -300,7 +302,7 @@ function renderHandoff() {
   const message = buildMessage();
   $('handoffCard').textContent = message;
   $('whatsappLink').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  $('invoiceCard').innerHTML = `<div class="invoice-head"><div><h3>Implify Visuals</h3><span>${isPaid() ? 'PAID INVOICE' : 'PROJECT QUOTATION / ESTIMATE'}</span></div><span>${state.ref}</span></div>
+  $('invoiceCard').innerHTML = `<div class="invoice-head"><div><h3>Implify Visuals</h3><span>${isPaid() ? 'PAID INVOICE' : 'PROJECT QUOTE'}</span></div><span>${state.ref}</span></div>
     <div class="invoice-row"><span>Client</span><strong>${state.name}</strong></div><div class="invoice-row"><span>Service</span><strong>${state.service}</strong></div><div class="invoice-row"><span>Package</span><strong>${state.packageName}</strong></div><div class="invoice-row"><span>Currency</span><strong>${state.currency}</strong></div><div class="invoice-total"><span>Total</span><strong>${money(state.amount,state.currency)}</strong></div>
     <div class="invoice-actions"><button class="secondary-action" type="button" id="viewInvoice">View ${isPaid() ? 'Invoice' : 'Quotation'}</button><button class="secondary-action" type="button" id="downloadInvoice">Download / Save PDF</button><button class="secondary-action" type="button" id="shareInvoice">Share</button></div>`;
   $('viewInvoice').addEventListener('click', openInvoice);

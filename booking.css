@@ -353,3 +353,9 @@ html{font-size:16px}
 .inv-logo img{opacity:0!important;position:absolute;pointer-events:none}
 .inv-logo{position:relative}
 .inv-logo::before{content:"";display:block;width:calc(13 * var(--u,0.4375rem));height:calc(13 * var(--u,0.4375rem));background:#005fff;-webkit-mask:url(images/logo.png?v=4) center/contain no-repeat;mask:url(images/logo.png?v=4) center/contain no-repeat}
+
+/* Booking number stays on one line beside the title */
+.invoice-head{align-items:flex-start}
+.invoice-head>div{min-width:0}
+.invoice-head>span{flex-shrink:0;white-space:nowrap;letter-spacing:.04em}
+.invoice-head div span{display:block;white-space:nowrap;margin-top:.25rem}

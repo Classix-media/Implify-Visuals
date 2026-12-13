@@ -3,6 +3,7 @@ const WHATSAPP_NUMBER = "2348121986430";
 const $ = (id) => document.getElementById(id);
 const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch (_) { return {}; } };
 const state = Object.assign({ name:'', email:'', whatsapp:'', business:'', brief:'', timeline:'', service:'', packageName:'', amount:null, ngnAmount:null, usdAmount:null, currency:'NGN', paymentStatus:'Awaiting Payment', paymentReference:'', ref:'' }, load('implifyBookingState'));
+if (state.service === 'Custom Project') state.timeline = 'Set after scoping';
 const co = load('implifyCheckout');
 
 function money(value, currency = state.currency) {
